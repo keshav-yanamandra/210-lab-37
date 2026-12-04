@@ -3,8 +3,10 @@
 // Lab 37 Hash Tables 
 
 #include <iostream>
+#include <string>
 using namespace std;
 
+int sum_ascii(string code);
 
 int main() {
     char a = 'A';
@@ -14,8 +16,22 @@ int main() {
     cout << b << endl;
     cout << (char) b << endl;
     
+    string code = "536B9DFC93AF";
+    //call the sum_ascii function
+    cout << sum_ascii(code) << endl;
 
     return 0;
+}
+
+// this function adds the ascii values 
+int sum_ascii(string code) {
+    int sum = 0;
+
+    for (unsigned int i = 0; i < code.length(); i++) {
+        sum += (int) code[i];
+    }
+
+    return sum;
 }
 
 /* 
