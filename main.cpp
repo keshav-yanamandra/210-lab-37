@@ -52,6 +52,25 @@ int main() {
     // cout << "Grand total: " << total << endl;
     cout << "Map entries: " << hash_table.size() << endl;
 
+
+    // display 100 entries
+    int c = 0;
+
+    for (map<int, list<string>>::iterator it = hash_table.begin();
+        it != hash_table.end() && c < 100; it++) {
+
+    cout << it->first << " (" << it->second.size() << " codes): ";
+
+        for (list<string>::iterator lit = it->second.begin();
+            lit != it->second.end(); lit++) {
+
+            cout << *lit << " ";
+        }
+
+        cout << endl;
+        c++;
+    }
+
     return 0;
 }
 
