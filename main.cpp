@@ -33,19 +33,24 @@ int main() {
 
     string code;
     int i = 0;
-    int total = 0;
+    //int total = 0;
     map<int, list<string>> hash_table;
 
     // read all lines from file
     while (getline(fin, code)) {
         i++;
-        // total = total + sum_ascii(code);
-        total = total + gen_hash_index(code);
+        // // total = total + sum_ascii(code);
+        // total = total + gen_hash_index(code);
+        int index = gen_hash_index(code);
+        hash_table[index].push_back(code);
+
+
     }
 
     fin.close();
     cout << "Codes loaded: " << i << endl;
-    cout << "Grand total: " << total << endl;
+    // cout << "Grand total: " << total << endl;
+    cout << "Map entries: " << hash_table.size() << endl;
 
     return 0;
 }
