@@ -4,6 +4,7 @@
 
 #include <iostream>
 #include <string>
+#include <fstream>
 using namespace std;
 
 int sum_ascii(string code);
@@ -16,9 +17,28 @@ int main() {
     cout << b << endl;
     cout << (char) b << endl;
     
-    string code = "536B9DFC93AF";
+    //string code = "536B9DFC93AF";
     //call the sum_ascii function
-    cout << sum_ascii(code) << endl;
+    //cout << sum_ascii(code) << endl;
+
+    ifstream fin("data.txt");
+
+    if (!fin) {
+        cout << "Error opening file" << endl;
+        return 1;
+    }
+
+    string code;
+    int i = 0;
+
+    // read all lines from file
+    while (getline(fin, code)) {
+        i++;
+    }
+
+    fin.close();
+
+    cout << "Codes loaded: " << i << endl;
 
     return 0;
 }
