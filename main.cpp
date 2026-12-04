@@ -30,15 +30,17 @@ int main() {
 
     string code;
     int i = 0;
+    int total = 0;
 
     // read all lines from file
     while (getline(fin, code)) {
         i++;
+        total = total + sum_ascii(code);
     }
 
     fin.close();
-
     cout << "Codes loaded: " << i << endl;
+    cout << "Grand total: " << total << endl;
 
     return 0;
 }
