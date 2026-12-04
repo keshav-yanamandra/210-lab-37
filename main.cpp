@@ -5,9 +5,12 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <map>
+#include <list>
 using namespace std;
 
 int sum_ascii(string code);
+int gen_hash_index(string code);
 
 int main() {
     char a = 'A';
@@ -31,11 +34,13 @@ int main() {
     string code;
     int i = 0;
     int total = 0;
+    map<int, list<string>> hash_table;
 
     // read all lines from file
     while (getline(fin, code)) {
         i++;
-        total = total + sum_ascii(code);
+        // total = total + sum_ascii(code);
+        total = total + gen_hash_index(code);
     }
 
     fin.close();
@@ -47,6 +52,17 @@ int main() {
 
 // this function adds the ascii values 
 int sum_ascii(string code) {
+    int sum = 0;
+
+    for (unsigned int i = 0; i < code.length(); i++) {
+        sum = sum + (int) code[i];
+    }
+
+    return sum;
+}
+
+// adds up ascii values to get the hash index
+int gen_hash_index(string code) {
     int sum = 0;
 
     for (unsigned int i = 0; i < code.length(); i++) {
