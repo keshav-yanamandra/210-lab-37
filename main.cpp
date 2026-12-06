@@ -236,6 +236,16 @@ int main() {
             }
         }
 
+        // exit (Milestone 6)
+        else if (choice == 6) {
+            cout << "Exiting" << endl;
+            break;
+        }
+        
+        else {
+            cout << "Invalid choice" << endl;
+        }
+
     }
 
     return 0;
