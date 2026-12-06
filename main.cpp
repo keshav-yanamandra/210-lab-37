@@ -1,6 +1,6 @@
 // Keshav Yanamandra
 // COMSC-210-5293 Fall 2026
-// Lab 37 Hash Tables 
+// Lab 38 Hash Tables 
 
 #include <iostream>
 #include <string>
@@ -12,13 +12,15 @@ using namespace std;
 int sum_ascii(string code);
 int gen_hash_index(string code);
 
+const int LIMIT = 100;
+
 int main() {
-    char a = 'A';
-    cout << a << endl;
-    cout << (int) a << endl;
-    int b = 66;
-    cout << b << endl;
-    cout << (char) b << endl;
+    // char a = 'A';
+    // cout << a << endl;
+    // cout << (int) a << endl;
+    // int b = 66;
+    // cout << b << endl;
+    // cout << (char) b << endl;
     
     //string code = "536B9DFC93AF";
     //call the sum_ascii function
@@ -53,22 +55,61 @@ int main() {
     cout << "Map entries: " << hash_table.size() << endl;
 
 
-    // display 100 entries
-    int c = 0;
+    // // display 100 entries
+    // int c = 0;
 
-    for (map<int, list<string>>::iterator it = hash_table.begin();
-        it != hash_table.end() && c < 100; it++) {
+    // for (map<int, list<string>>::iterator it = hash_table.begin();
+    //     it != hash_table.end() && c < 100; it++) {
 
-    cout << it->first << " (" << it->second.size() << " codes): ";
+    //     cout << it->first << " (" << it->second.size() << " codes): ";
 
-        for (list<string>::iterator lit = it->second.begin();
-            lit != it->second.end(); lit++) {
+    //     for (list<string>::iterator lit = it->second.begin();
+    //         lit != it->second.end(); lit++) {
 
-            cout << *lit << " ";
+    //         cout << *lit << " ";
+    //     }
+
+    //     cout << endl;
+    //     c++;
+    // }
+
+    int choice = 0;
+
+    // menu for hash table
+    while (choice != 6) {
+        cout << endl;
+        cout << "1. Print first 100 entries" << endl;
+        cout << "2. Search for a key" << endl;
+        cout << "3. Add a key" << endl;
+        cout << "4. Remove a key" << endl;
+        cout << "5. Modify a key" << endl;
+        cout << "6. Exit" << endl;
+        cout << "Enter choice: ";
+
+        if (!(cin >> choice)) {
+            break;
         }
 
-        cout << endl;
-        c++;
+        // first display entries up to the limit
+        if (choice == 1) {
+            int c = 0;
+
+            for (map<int, list<string>>::iterator it = hash_table.begin();
+                it != hash_table.end() && c < LIMIT; it++) {
+
+                cout << it->first << " (" << it->second.size() << " codes): ";
+
+                for (list<string>::iterator lit = it->second.begin();
+                    lit != it->second.end(); lit++) {
+
+                    cout << *lit << " ";
+                }
+
+                cout << endl;
+                c++;
+            }
+
+        }
     }
 
     return 0;
