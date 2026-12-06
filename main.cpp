@@ -180,6 +180,62 @@ int main() {
             }
         }
 
+        // modify a key (Milestone 5). this is just remove and then add
+        else if (choice == 5) {
+            cout << "Enter key to modify: ";
+            cin >> code;
+
+            int index = gen_hash_index(code);
+            bool f = false;
+
+            map<int, list<string>>::iterator it = hash_table.find(index);
+
+            if (it != hash_table.end()) {
+                for (list<string>::iterator lit = it->second.begin(); lit != it->second.end(); lit++) {
+                    if (*lit == code) {
+                        f = true;
+                        break;
+                    }
+                }
+            }
+
+            if(f) {
+                string newCode;
+                cout << "Enter new key: ";
+                cin >> newCode;
+
+                int newIndex = gen_hash_index(newCode);
+                bool exists = false;
+
+                map<int, list<string>>::iterator newIt = hash_table.find(newIndex);
+
+                if (newIt != hash_table.end()) {
+                    for (list<string>::iterator lit = newIt->second.begin(); lit != newIt->second.end(); lit++) {
+                        if (*lit == newCode) {
+                            exists = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (exists) {
+                    cout << "Key already exists" << endl;
+                }
+                else {
+                    it->second.remove(code);
+                    if (it->second.empty()) {
+                        hash_table.erase(it);
+                    }
+
+                    hash_table[newIndex].push_back(newCode);
+                    cout << "Key modified" << endl;
+                }
+            }
+            else {
+                cout << "Key not found" << endl;
+            }
+        }
+
     }
 
     return 0;
