@@ -108,8 +108,35 @@ int main() {
                 cout << endl;
                 c++;
             }
-
         }
+        //search for a key (Milestone 2)
+        else if (choice == 2) {
+            cout << "Enter key to search: ";
+            cin >> code;
+
+            int index = gen_hash_index(code);
+            bool f = false;
+
+            map<int, list<string>>::iterator it = hash_table.find(index);
+
+            if(it != hash_table.end()){
+                for (list<string>::iterator lit = it->second.begin(); lit != it->second.end(); lit++) 
+                {
+                    if (*lit == code) {
+                        f = true;
+                        break;
+                    }
+                }
+            }
+
+            if(f){
+                cout << "Key found" << endl;
+            }
+            else{
+                cout << "Key not found" << endl;
+            }
+        }
+
     }
 
     return 0;
