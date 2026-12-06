@@ -54,25 +54,6 @@ int main() {
     // cout << "Grand total: " << total << endl;
     cout << "Map entries: " << hash_table.size() << endl;
 
-
-    // // display 100 entries
-    // int c = 0;
-
-    // for (map<int, list<string>>::iterator it = hash_table.begin();
-    //     it != hash_table.end() && c < 100; it++) {
-
-    //     cout << it->first << " (" << it->second.size() << " codes): ";
-
-    //     for (list<string>::iterator lit = it->second.begin();
-    //         lit != it->second.end(); lit++) {
-
-    //         cout << *lit << " ";
-    //     }
-
-    //     cout << endl;
-    //     c++;
-    // }
-
     int choice = 0;
 
     // menu for hash table
@@ -134,6 +115,35 @@ int main() {
             }
             else{
                 cout << "Key not found" << endl;
+            }
+        }
+
+        // add a key (Milestone 3)
+        else if (choice == 3) {
+            cout << "Enter key to add: ";
+            cin >> code;
+
+            int index = gen_hash_index(code);
+            bool f = false;
+
+            map<int, list<string>>::iterator it = hash_table.find(index);
+
+            if (it != hash_table.end()) {
+                for (list<string>::iterator lit = it->second.begin(); lit != it->second.end(); lit++) 
+                {
+                    if (*lit == code) {
+                        f = true;
+                        break;
+                    }
+                }
+            }
+
+            if(f) {
+                cout << "Key already exists" << endl;
+            }
+            else {
+                hash_table[index].push_back(code);
+                cout << "Key added" << endl;
             }
         }
 
